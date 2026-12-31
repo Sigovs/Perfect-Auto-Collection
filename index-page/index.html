@@ -1437,7 +1437,7 @@ body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: 
   var END = Date.parse('2027-01-04T00:00:00-05:00');
   var strip = document.getElementById('ny-strip');
   var header = document.querySelector('header.fixed-top');
-  var preview = /[?&]ny-preview\b/.test(location.search);
+  var preview = true; // MOCKUP ONLY: always visible. The live snippet is new-year-strip/new-year-strip.html
   var now = Date.now(), closed = false;
   try { closed = sessionStorage.getItem('ny-strip-closed') === '1'; } catch (e) {}
   if (!strip || !header || (!preview && (closed || now < START || now >= END))) return;
