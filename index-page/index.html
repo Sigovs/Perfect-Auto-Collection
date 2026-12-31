@@ -1402,22 +1402,22 @@ body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: 
      Paste right before </body>. Preview on any date: add ?ny-preview to the URL.
      Remove this whole block any time after Jan 3. -->
 <style>
-  .ny-strip { position: fixed; top: 0; left: 0; right: 0; z-index: 1031; background: #000; color: #fff; }
+  .ny-strip { position: fixed; top: 0; left: 0; right: 0; z-index: 1031; background: #E9B949; color: #000; }
   .ny-strip[hidden] { display: none; }
   .ny-strip p {
     margin: 0; padding: 10px 52px; min-height: 44px;
     display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: 6px;
     font-family: "Soho Gothic Pro", "SohoGothicW01", Arial, sans-serif;
-    font-size: 16px; line-height: 24px; text-align: center; color: #fff;
+    font-size: 16px; line-height: 24px; text-align: center; color: inherit;
   }
   .ny-strip strong { font-family: "SohoGothicW01", Arial, sans-serif; font-weight: 500; }
   .ny-strip button {
     position: absolute; top: 50%; right: 4px; width: 44px; height: 44px; margin-top: -22px; padding: 0;
     display: flex; align-items: center; justify-content: center;
-    background: none; border: 0; color: #fff; cursor: pointer; opacity: .75;
+    background: none; border: 0; color: inherit; cursor: pointer; opacity: .75;
   }
   .ny-strip button:hover { opacity: 1; }
-  .ny-strip button:focus-visible { opacity: 1; outline: 2px solid #fff; outline-offset: -6px; }
+  .ny-strip button:focus-visible { opacity: 1; outline: 2px solid currentColor; outline-offset: -6px; }
   body.ny-strip-on { padding-top: var(--ny-strip-h, 44px); }
   body.ny-strip-on header.fixed-top { top: var(--ny-strip-h, 44px); }
   @media (max-width: 575px) {
