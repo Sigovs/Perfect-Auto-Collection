@@ -1,0 +1,60 @@
+<!-- New Year strip: START
+     Shows Sat Jan 2 and Sun Jan 3, 2027 (Akron time), then hides itself.
+     Paste right before </body>. Preview on any date: add ?ny-preview to the URL.
+     Remove this whole block any time after Jan 3. -->
+<style>
+  .ny-strip { position: fixed; top: 0; left: 0; right: 0; z-index: 1031; background: #000; color: #fff; }
+  .ny-strip[hidden] { display: none; }
+  .ny-strip p {
+    margin: 0; padding: 10px 52px; min-height: 44px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: 6px;
+    font-family: "Soho Gothic Pro", "SohoGothicW01", Arial, sans-serif;
+    font-size: 16px; line-height: 24px; text-align: center; color: #fff;
+  }
+  .ny-strip strong { font-family: "SohoGothicW01", Arial, sans-serif; font-weight: 500; }
+  .ny-strip button {
+    position: absolute; top: 50%; right: 4px; width: 44px; height: 44px; margin-top: -22px; padding: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: none; border: 0; color: #fff; cursor: pointer; opacity: .75;
+  }
+  .ny-strip button:hover { opacity: 1; }
+  .ny-strip button:focus-visible { opacity: 1; outline: 2px solid #fff; outline-offset: -6px; }
+  body.ny-strip-on { padding-top: var(--ny-strip-h, 44px); }
+  body.ny-strip-on header.fixed-top { top: var(--ny-strip-h, 44px); }
+  @media (max-width: 575px) {
+    .ny-strip p { flex-direction: column; font-size: 14px; line-height: 20px; }
+    .ny-strip strong { font-size: 16px; }
+  }
+</style>
+<div class="ny-strip" id="ny-strip" role="region" aria-label="Holiday greeting" hidden>
+  <p><strong>Happy New Year</strong> <span>from all of us at Perfect Auto Collection</span></p>
+  <button type="button" aria-label="Close greeting">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13"/></svg>
+  </button>
+</div>
+<script>
+(function () {
+  var START = Date.parse('2027-01-02T00:00:00-05:00');
+  var END = Date.parse('2027-01-04T00:00:00-05:00');
+  var strip = document.getElementById('ny-strip');
+  var header = document.querySelector('header.fixed-top');
+  var preview = /[?&]ny-preview\b/.test(location.search);
+  var now = Date.now(), closed = false;
+  try { closed = sessionStorage.getItem('ny-strip-closed') === '1'; } catch (e) {}
+  if (!strip || !header || (!preview && (closed || now < START || now >= END))) return;
+
+  document.body.insertBefore(strip, document.body.firstChild);
+  strip.hidden = false;
+  document.body.classList.add('ny-strip-on');
+  function fit() { document.body.style.setProperty('--ny-strip-h', strip.offsetHeight + 'px'); }
+  fit();
+  window.addEventListener('resize', fit);
+  window.addEventListener('load', fit);
+  strip.querySelector('button').addEventListener('click', function () {
+    strip.hidden = true;
+    document.body.classList.remove('ny-strip-on');
+    try { sessionStorage.setItem('ny-strip-closed', '1'); } catch (e) {}
+  });
+})();
+</script>
+<!-- New Year strip: END -->
